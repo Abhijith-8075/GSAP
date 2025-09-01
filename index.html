@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Push Envelope</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- INTRO -->
+  <section class="intro wrap">
+    <div class="left">
+      <h1>The <span>Push</span> Envelope</h1>
+      <p>Photography isn’t just about capturing moments — it’s about telling stories, evoking emotions, and holding on to memories that feel alive.  
+      <br><br>We believe every image carries a spark of magic, and our work is about keeping that magic real.</p>
+    </div>
+
+    <div class="right">
+      <div class="cta-circle" role="button" aria-label="Explore works" id="exploreBtn">
+        <div class="cta-text">EXPLORE WORKS →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIDDEN CONTENT -->
+  <div id="exploreContent">
+    <!-- ABOUT -->
+    <section id="about" class="wrap">
+      <h2>About Us</h2>
+      <p>We’re a collective of dreamers and creators blending photography, storytelling, and visual art.  
+      Our goal is simple: to make images that stay with you long after you’ve seen them.</p>
+      <div class="grid">
+        <img src="https://scottholsteinphoto.com/wp-content/uploads/creative-narrative-photography-sample.jpg" alt="About image">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.JAvxTIcU0x-ymN-Exz2nGwHaE8?r=0&pid=ImgDet&w=474&h=316&rs=1&o=7&rm=3" alt="Studio image">
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works" class="wrap">
+      <h2>Our Works</h2>
+      <p>From fashion and portraits to editorial visuals — our portfolio moves between reality and dream, always leaving a trace of both.</p>
+      <div class="grid">
+        <img src="https://i.pinimg.com/originals/ab/5a/f2/ab5af2f4ae95e470e2fdc1dbf0048a5d.jpg" alt="Work sample 1">
+        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/ba9ea455762081.599252efa0719.jpg" alt="Work sample 2">
+        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/35ee4b55762081.599252efa002b.jpg" alt="Work sample 3">
+      </div>
+    </section>
+
+    <!-- CASTING -->
+    <section id="casting" class="wrap">
+      <h2>Casting</h2>
+      <p>We love working with new faces and fresh stories.  
+      If you’d like to be part of our journey, keep an eye out for our casting calls — we’d love to hear from you.</p>
+      <div class="grid">
+        <img src="https://allcasting.com/assets/meta/casting-calls.webp" alt="Casting 1">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.9MKkJ7NxeEzChCGY1fvUvAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Casting 2">
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap">
+      <h2>Contact</h2>
+      <p>Got a project, an idea, or just want to connect?  
+      Reach us anytime at <strong>studio@pushenvelope.com</strong> or find us on Instagram — we’d love to talk.</p>
+      <div class="back-btn" id="backBtn">← Back</div>
+    </section>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    const circle = document.querySelector('.cta-circle');
+    const intro = document.querySelector('.intro');
+    const content = document.getElementById('exploreContent');
+    const exploreBtn = document.getElementById('exploreBtn');
+    const backBtn = document.getElementById('backBtn');
+
+    // Explore (zoom in)
+    exploreBtn.addEventListener('click', () => {
+      gsap.to(circle, {
+        scale: 25,
+        duration: 1.2,
+        ease: "power4.inOut",
+        onComplete: () => {
+          intro.style.display = "none";
+          content.classList.add("show");
+          document.querySelector('#about').scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+
+    // Back (zoom out)
+    backBtn.addEventListener('click', () => {
+      content.classList.remove("show");
+      intro.style.display = "flex"; 
+      window.scrollTo({top:0, behavior:"smooth"});
+
+      gsap.fromTo(circle,
+        {scale: 25},
+        {scale: 1, duration: 1.2, ease: "power4.inOut"}
+      );
+    });
+  </script>
+
+</body>
+</html>
